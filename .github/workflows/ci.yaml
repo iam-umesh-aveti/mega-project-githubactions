@@ -30,5 +30,5 @@ jobs:
         with:
           scan-type: 'repository'
           scan-ref: '${{ github.workspace}}'
-          severity: 'CRITICAL,HIGH,'
+          severity: 'CRITICAL,HIGH'
           exit-code: '1'
