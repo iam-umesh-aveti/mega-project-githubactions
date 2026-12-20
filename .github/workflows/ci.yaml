@@ -8,6 +8,8 @@ on:
       - 'hotfix'
     paths:
       - '.github/workflows/**'
+      - 'frontend/**'
+      - 'backend/**'
 
   workflow_dispatch:
 
