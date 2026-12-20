@@ -3,9 +3,9 @@ name: CI | Build, Scan and Publish
 on:
   push:
     branches:
-      - 'feature/**'
-      - 'bugfix/**'
-      - 'hotfix/**'
+      - 'feature'
+      - 'bugfix'
+      - 'hotfix'
     paths:
       - '.github/workflows/**'
 
