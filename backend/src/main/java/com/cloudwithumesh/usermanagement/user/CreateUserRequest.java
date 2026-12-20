@@ -1,10 +1,10 @@
-package com.cloudwithvarjosh.usermanagement.user;
+package com.cloudwithumesh.usermanagement.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public final class UpdateUserRequest {
+public final class CreateUserRequest {
 
     @NotBlank
     @Size(max = 100)
@@ -15,10 +15,10 @@ public final class UpdateUserRequest {
     @Size(max = 255)
     private String email;
 
-    public UpdateUserRequest() {
+    public CreateUserRequest() {
     }
 
-    public UpdateUserRequest(String name, String email) {
+    public CreateUserRequest(String name, String email) {
         this.name = name;
         this.email = email;
     }

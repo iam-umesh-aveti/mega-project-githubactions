@@ -12,11 +12,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.cloudwithvarjosh</groupId>
+    <groupId>com.cloudwithumesh</groupId>
     <artifactId>user-management-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>CWVJ User Management API</name>
-    <description>User management backend for the Cloud With VarJosh GitHub Actions Mega Project</description>
+    <name>UBU User Management API</name>
+    <description>User management backend for the Cloud With Umesh GitHub Actions Mega Project</description>
 
     <properties>
         <java.version>21</java.version>

@@ -1,6 +1,6 @@
 # UBU User Management UI
 
-Frontend tier for the Cloud With VarJosh GitHub Actions Mega Project.
+Frontend tier for the Cloud With Umesh GitHub Actions Mega Project.
 
 - React
 - Vite
