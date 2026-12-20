@@ -91,8 +91,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: cwvj-3tier-mega-project/frontend/package-lock.json
-          
+          cache-dependency-path: frontend/package-lock.json
+
       -  name: Verify Node.js and npm versions
          run: |
           node --version
