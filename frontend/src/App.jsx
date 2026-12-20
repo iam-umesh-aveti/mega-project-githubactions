@@ -126,7 +126,7 @@ function App() {
               name="name"
               value={form.name}
               onChange={handleChange}
-              placeholder="Varun Joshi"
+              placeholder="Umesh"
               required
             />
           </label>
@@ -138,7 +138,7 @@ function App() {
               type="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="varun@example.com"
+              placeholder="umesh@example.com"
               required
             />
           </label>

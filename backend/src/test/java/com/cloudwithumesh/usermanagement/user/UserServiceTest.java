@@ -25,26 +25,26 @@ class UserServiceTest {
 
     @Test
     void createUser() {
-        CreateUserRequest request = new CreateUserRequest("Varun Joshi", "VARUN@example.com");
+        CreateUserRequest request = new CreateUserRequest("Umesh", "UMESH@example.com");
 
         // The service normalizes the email before checking the repository.
-        when(repository.existsByEmailIgnoreCase("varun@example.com")).thenReturn(false);
+        when(repository.existsByEmailIgnoreCase("umesh@example.com")).thenReturn(false);
 
         // Return the same User object passed to save().
         when(repository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         UserResponse response = service.create(request);
 
-        assertThat(response.name()).isEqualTo("Varun Joshi");
-        assertThat(response.email()).isEqualTo("varun@example.com");
+        assertThat(response.name()).isEqualTo("Umesh");
+        assertThat(response.email()).isEqualTo("umesh@example.com");
         verify(repository).save(any(User.class));
     }
 
     @Test
     void createUserRejectsDuplicateEmail() {
-        CreateUserRequest request = new CreateUserRequest("Varun Joshi", "varun@example.com");
+        CreateUserRequest request = new CreateUserRequest("Umesh", "umesh@example.com");
 
-        when(repository.existsByEmailIgnoreCase("varun@example.com")).thenReturn(true);
+        when(repository.existsByEmailIgnoreCase("umesh@example.com")).thenReturn(true);
 
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> service.create(request))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -72,7 +72,7 @@ class UserServiceTest {
     @Test
     void deleteUser() {
         java.util.UUID id = java.util.UUID.randomUUID();
-        User user = new User("Varun Joshi", "varun@example.com");
+        User user = new User("Umesh", "umesh@example.com");
 
         when(repository.findById(id)).thenReturn(java.util.Optional.of(user));
 
