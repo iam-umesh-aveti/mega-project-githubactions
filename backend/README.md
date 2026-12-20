@@ -1,4 +1,4 @@
-# CWVJ User Management API
+# UBU User Management API
 
 Backend tier for the Cloud With VarJosh GitHub Actions Mega Project.
 
