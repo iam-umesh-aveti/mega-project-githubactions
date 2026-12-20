@@ -1,0 +1,24 @@
+name: CI | Build, Scan and Publish
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - 'bugfix/**'
+      - 'hotfix/**'
+    paths:
+      - '.github/workflows/**'
+
+  workflow_dispatch:
+
+concurrency:
+  group: gitba-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workflow-foundation-job:
+    name: foundation-job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
