@@ -75,6 +75,15 @@ jobs:
             echo "=== JaCoCo Coverage Reports ==="
             ls -lah target/site/jacoco/
 
+      - name: Analyze backend code with SonarQube
+        env:
+             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+             SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        run: |
+            mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                -Dsonar.projectKey=backend \
+                -Dsonar.qualitygate.wait=true
+
   frontend-build-job:
     name: Frontend Build
     runs-on: ubuntu-latest
@@ -115,3 +124,19 @@ jobs:
           echo "=== Frontend Coverage Reports ==="
           ls -lah coverage/
           ls -lah coverage/lcov.info
+
+      - name: Analyze frontend code with SonarQube
+        uses: sonarsource/sonarcloud-github-action@master
+        with:
+          projectBaseDir: frontend
+        env:
+             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+             SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}     
+        run: |
+            npx sonar-scanner \
+                -Dsonar.projectKey=frontend \
+                -Dsonar.sources=src \
+                -Dsonar.tests=src \
+                -Dsonar.test.inclusions="**/*.spec.ts,**/*.test.ts" \
+                -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+                -Dsonar.qualitygate.wait=true 
