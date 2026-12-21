@@ -133,7 +133,7 @@ jobs:
         with:
           projectBaseDir: frontend
           args: >
-            -Dsonar.projectKey=cwvj-mega-frontend
+            -Dsonar.projectKey=frontend
             -Dsonar.sources=src
             -Dsonar.tests=src
             -Dsonar.test.inclusions=**/*.test.jsx

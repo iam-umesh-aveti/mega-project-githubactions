@@ -15,7 +15,7 @@
     <groupId>com.cloudwithumesh</groupId>
     <artifactId>user-management-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>UBU User Management API</name>
+    <name> UBU User Management API Backend </name>
     <description>User management backend for the Cloud With Umesh GitHub Actions Mega Project</description>
 
     <properties>
