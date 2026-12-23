@@ -167,6 +167,22 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: '1'
 
+       # Save the exact image that passed the security scan as a Docker archive.
+      - name: Save backend container image
+        env:
+          IMAGE_TAG: ${{ steps.image-tag.outputs.image_tag }}
+        run: |
+          docker save \
+            -o backend-img.tar \
+            "backend-img:${IMAGE_TAG}"
+
+      # Upload the exact scanned image so a later job can use the same image.
+      - name: Upload backend container image
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-container-image
+          path: backend-img.tar
+          if-no-files-found: error
     
 
   frontend-build-job:
