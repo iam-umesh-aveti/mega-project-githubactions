@@ -445,7 +445,7 @@ jobs:
 
           docker tag \
             "frontend-img:${IMAGE_TAG}" \
-            "${ECR_REGISTRY}/frontend-img:${IMAGE_TAG}"
+            "${ECR_REGISTRY}/frontend:${IMAGE_TAG}"
 
       # Push the exact image that was built and scanned earlier.
       - name: Push frontend image to Amazon ECR
