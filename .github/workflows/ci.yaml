@@ -151,23 +151,23 @@ jobs:
         with:
           context: backend
           file: backend/Dockerfile
-          tags: java-backend-img:${{ steps.image-tag.outputs.image_tag }}
+          tags: backend-img:${{ steps.image-tag.outputs.image_tag }}
           load: true
 
       # Display the locally built image for verification.
       - name: Verify backend container image
-        run: docker images java-backend-img
+        run: docker images backend-img
 
       # Scan the container image for HIGH and CRITICAL vulnerabilities.
       - name: Scan backend container image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
-          image-ref: java-backend-img:${{ steps.image-tag.outputs.image_tag }}
+          image-ref: backend-img:${{ steps.image-tag.outputs.image_tag }}
           severity: HIGH,CRITICAL
           exit-code: '1'
 
-   
+    
 
   frontend-build-job:
     name: Frontend Build
@@ -226,4 +226,75 @@ jobs:
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
             -Dsonar.qualitygate.wait=true
             
-        
+      - name: Upload frontend build
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          if-no-files-found: error
+
+  frontend-image-build-scan-job:
+    name: Build and Scan Frontend Container Image
+    runs-on: ubuntu-26.04
+    needs: frontend-build-job
+
+    outputs:
+      image-tag: ${{ steps.image-tag.outputs.image_tag }}
+
+    steps:
+      # Checkout the repository so the Dockerfile and package.json are available.
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      # Download the exact frontend build produced and validated by the frontend job.
+      - name: Download frontend build
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+      # Verify that the frontend build artifact is available.
+      - name: Verify frontend build
+        working-directory: frontend
+        run: ls -lah dist
+
+      # Read the application version from package.json.
+      - name: Read application version
+        id: app-version
+        working-directory: frontend
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      # Generate a readable image tag using the application version and short commit SHA.
+      - name: Generate image tag
+        id: image-tag
+        env:
+          APP_VERSION: ${{ steps.app-version.outputs.version }}
+        run: |
+          IMAGE_TAG="${APP_VERSION}-${GITHUB_SHA::7}"
+          echo "image_tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+      # Build the frontend container image using the validated frontend build artifact.
+      - name: Build frontend container image
+        uses: docker/build-push-action@v7
+        with:
+          context: frontend
+          file: frontend/Dockerfile
+          tags: frontend-img:${{ steps.image-tag.outputs.image_tag }}
+          load: true
+
+      # Display the locally built container image for verification.
+      - name: Verify frontend container image
+        run: docker images frontend-img
+
+      # Scan the container image for HIGH and CRITICAL vulnerabilities.
+      - name: Scan frontend container image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: frontend-img:${{ steps.image-tag.outputs.image_tag }}
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+
+      
