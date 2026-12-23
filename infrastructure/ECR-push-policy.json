@@ -22,8 +22,8 @@
       ],
       
       "Resource": [
-        "arn:aws:ecr:ap-south-1:497613475050:repository/backend",  
-        "arn:aws:ecr:ap-south-1:497613475050:repository/frontend"  
+        "arn:aws:ecr:ap-south-1:202823104682:repository/backend",  
+        "arn:aws:ecr:ap-south-1:202823104682:repository/frontend"  
       ]
     }
   ]
