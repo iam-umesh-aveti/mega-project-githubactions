@@ -10,7 +10,8 @@ on:
       - '.github/workflows/**'
       - 'frontend/**'
       - 'backend/**'
-
+      - 'infrastructure/**'
+#
   workflow_dispatch:
 
 concurrency:
