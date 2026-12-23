@@ -455,5 +455,5 @@ jobs:
           ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
           docker push \
-            "${ECR_REGISTRY}/frontend-img:${IMAGE_TAG}"
+            "${ECR_REGISTRY}/frontend:${IMAGE_TAG}"
       
