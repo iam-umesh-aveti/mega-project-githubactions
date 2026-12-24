@@ -34,6 +34,7 @@ jobs:
           DEPLOYED_SHA: ${{ inputs.head_sha }}
         run: test "$(git rev-parse HEAD)" = "$DEPLOYED_SHA"
 
+
       - name: Create or update Pull Request
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
