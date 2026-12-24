@@ -30,6 +30,17 @@ jobs:
           DEPLOYED_SHA: ${{ inputs.head_sha }}
         run: test "$(git rev-parse HEAD)" = "$DEPLOYED_SHA"
 
+      - name: Verify GitHub token availability
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            echo "SUCCESS: GH_PAT is available."
+          else
+            echo "ERROR: GH_PAT is empty."
+            exit 1
+          fi
+
       - name: Create or update Pull Request
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
