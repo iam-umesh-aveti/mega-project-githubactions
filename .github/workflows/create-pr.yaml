@@ -9,7 +9,9 @@ on:
       head_sha:
         required: true
         type: string
-
+    secrets:
+      GH_PAT:
+       required: true
 jobs:
   create-pull-request-job:
     name: Create Pull Request
