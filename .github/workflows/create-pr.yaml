@@ -13,11 +13,6 @@ on:
     secrets:
       GH_PAT:
         required: true
-      
-
-    secrets:
-      GH_PAT:
-        required: true
 
 jobs:
   create-pull-request-job:
