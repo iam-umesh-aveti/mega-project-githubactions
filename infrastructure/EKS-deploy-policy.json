@@ -5,7 +5,7 @@
       "Sid": "DescribeEKSCluster",
       "Effect": "Allow",
       "Action": "eks:DescribeCluster",
-      "Resource": "arn:aws:eks:ap-south-1:202823104682:cluster/ubu-mega-demo-eks"
+      "Resource": "arn:aws:eks:ap-south-1:202823104682:cluster/umesh-mega-demo-eks"
     },
     {
       "Sid": "ReadPublishedECRImageMetadata",

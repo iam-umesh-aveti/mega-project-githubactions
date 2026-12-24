@@ -1,4 +1,4 @@
-
+#
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -11,7 +11,7 @@ metadata:
     app.kubernetes.io/part-of: ubu-mega-project
     app.kubernetes.io/managed-by: github-actions
   annotations:
-    description: "NGINX frontend for the CWVJ three-tier demo"
+    description: "NGINX frontend for the UBU three-tier demo"
 spec:
   replicas: 2
   selector:
