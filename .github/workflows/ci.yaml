@@ -1,5 +1,5 @@
 name: CI | Build, Scan and Publish
-#####
+######
 on:
   push:
     branches:
