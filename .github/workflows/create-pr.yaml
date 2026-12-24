@@ -1,3 +1,4 @@
+
 name: Create Pull Request (Reusable)
 
 on:
@@ -13,6 +14,10 @@ on:
       GH_PAT:
         required: true
       
+
+    secrets:
+      GH_PAT:
+        required: true
 
 jobs:
   create-pull-request-job:
@@ -32,7 +37,19 @@ jobs:
       - name: Verify deployed commit
         env:
           DEPLOYED_SHA: ${{ inputs.head_sha }}
-        run: test "$(git rev-parse HEAD)" = "$DEPLOYED_SHA"
+        run: |
+          test "$(git rev-parse HEAD)" = "$DEPLOYED_SHA"
+
+      - name: Verify GitHub token availability
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            echo "SUCCESS: GH_PAT is available."
+          else
+            echo "ERROR: GH_PAT is empty."
+            exit 1
+          fi
 
 
       - name: Create or update Pull Request
@@ -43,3 +60,21 @@ jobs:
         run: |
           gh pr create --head "$HEAD_BRANCH" --base main --title "Promote $HEAD_BRANCH to main" --body "DEV deployment succeeded for commit $HEAD_SHA. Please review the changes before merging." \
             || gh pr edit "$HEAD_BRANCH" --body "DEV deployment succeeded for commit $HEAD_SHA. Please review the changes before merging."
+          PR_NUMBER=$(gh pr list \
+            --head "$HEAD_BRANCH" \
+            --base main \
+            --json number \
+            --jq '.[0].number')
+
+          if [ -n "$PR_NUMBER" ]; then
+            echo "Updating existing PR #$PR_NUMBER"
+            gh pr edit "$PR_NUMBER" \
+              --body "DEV deployment succeeded for commit $HEAD_SHA. Please review the changes before merging."
+          else
+            echo "Creating new PR"
+            gh pr create \
+              --head "$HEAD_BRANCH" \
+              --base main \
+              --title "Promote $HEAD_BRANCH to main" \
+              --body "DEV deployment succeeded for commit $HEAD_SHA. Please review the changes before merging."
+          fi

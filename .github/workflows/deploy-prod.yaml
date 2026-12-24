@@ -18,10 +18,12 @@ jobs:
     timeout-minutes: 20
     environment: prod
 
-    # Deploy only when an automated DEV-approved PR is merged.
+    # Deploy only when a DEV-approved PR from an allowed delivery branch is merged.
+    # The PR is created using GH_PAT, so its author is the repository owner.
     if: >-
       github.event.pull_request.merged == true &&
-      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      github.event.pull_request.user.login == 'iam-umesh-aveti' &&
+      contains(fromJSON('["feature","bugfix","hotfix"]'), github.event.pull_request.head.ref) &&
       contains(github.event.pull_request.body, github.event.pull_request.head.sha)
 
     permissions:
