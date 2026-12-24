@@ -11,6 +11,7 @@ on:
       - 'frontend/**'
       - 'backend/**'
       - 'infrastructure/**'
+      - 'kubernetes/**'
 #
   workflow_dispatch:
 
