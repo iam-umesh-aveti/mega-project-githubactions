@@ -1,0 +1,17 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ubu-postgres
+  namespace: prod
+  labels:
+    app.kubernetes.io/name: ubu-mega-project
+    app.kubernetes.io/instance: ubu-mega-project-prod
+    app.kubernetes.io/component: database
+    app.kubernetes.io/part-of: ubu-mega-project
+    app.kubernetes.io/managed-by: github-actions
+  annotations:
+    description: "DNS alias for the shared Amazon RDS PostgreSQL instance"
+spec:
+  type: ExternalName
+  externalName: rds-database.cxg8e06mcnnk.ap-south-1.rds.amazonaws.com
